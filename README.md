@@ -1,10 +1,5 @@
 # Pipeline ETL — Monitoramento de Cotação do Dólar (API Banco Central)
 
-![Python](https://shields.io)
-![Pandas](https://shields.io)
-![GitHub Actions](https://shields.io)
-![Status](https://shields.io)
-
 Pipeline automatizado de **Extração, Transformação e Carregamento (ETL)** desenvolvido em Python para coletar cotações oficiais do Dólar (PTAX) diretamente da **API de Dados Abertos do Banco Central do Brasil (Olinda/BCB)**, tratar os dados e armazená-los de forma incremental e sem duplicidades.
 
 ---
