@@ -91,7 +91,7 @@ def carregar_dados(df_novo: pd.DataFrame, caminho_csv: str):
 def executar_pipeline():
     logging.info("=== INICIANDO PIPELINE ===")
 
-    brutos = extrair_serie_bcb("DÓLAR", dias=7)
+    brutos = extrair_serie_bcb("DÓLAR", dias=30)
     tratados = transformar_dados(brutos, "DÓLAR")
 
     if tratados.empty:
