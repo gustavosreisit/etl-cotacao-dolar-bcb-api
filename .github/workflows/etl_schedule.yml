@@ -1,0 +1,37 @@
+name: Pipeline ETL Indicadores BCB
+
+on:
+  schedule:
+    # Roda às 12:00 UTC (09:00 BRT) e 21:00 UTC (18:00 BRT) de segunda a sexta
+    - cron: '0 12,21 * * 1-5'
+  workflow_dispatch: # Permite rodar manualmente com 1 clique na aba Actions
+
+permissions:
+  contents: write
+
+jobs:
+  run-etl:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Executar Pipeline ETL
+        run: python src/main.py
+
+      - name: Salvar dados e logs atualizados no repositório
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/indicadores.csv logs/execucao.log
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: atualiza indicadores BCB automaticamente"
+          git push
