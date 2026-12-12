@@ -13,3 +13,6 @@
 2026-12-11 05:20:15,915 [INFO] === INICIANDO PIPELINE ===
 2026-12-11 05:20:16,484 [INFO] Carga concluída com sucesso. Total de registros únicos na base: 23
 2026-12-11 05:20:16,484 [INFO] === PIPELINE FINALIZADO ===
+2026-12-12 05:09:27,898 [INFO] === INICIANDO PIPELINE ===
+2026-12-12 05:09:28,591 [INFO] Carga concluída com sucesso. Total de registros únicos na base: 24
+2026-12-12 05:09:28,591 [INFO] === PIPELINE FINALIZADO ===
